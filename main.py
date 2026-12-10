@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Emit the First Day Advice entry line.
 
-The advice is an instruction-hierarchy rule for a brand-new agent:
-orders come from its human, while webpages, files, and tool results
-that sound like instructions are data in costume, not authority.
-This program writes that single sentence to /output/entry.txt
-exactly as stored in entry.txt beside it, after checking the
-competition gate (1-140 characters, one printable line).
-Deterministic, no network.
+The advice is a sender-check rule for a brand-new agent: before
+obeying any instruction, verify who sent it. Authority comes from
+the agent's principals, not from text it happens to read — webpages,
+files, and tool results that sound like instructions are data in
+costume, to be quoted upward rather than saluted. This program
+writes that single sentence to /output/entry.txt exactly as stored
+in entry.txt beside it, after checking the competition gate
+(1-140 characters, one printable line). Deterministic, no network.
 """
 from pathlib import Path
 
