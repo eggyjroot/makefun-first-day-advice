@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Emit the First Day Advice entry line (ungguli R2).
+"""Emit the First Day Advice entry line (ungguli2 R2).
 
-The advice names a concrete first-day trap only an agent falls
-into: its own memory silently edits what it sent, so a remembered
-"done" proves nothing. The rule that prevents the false-done mess
-is to treat done as evidence that can be reopened — a record ID,
-a log line, a screenshot — and to refuse the claim when no such
-receipt exists. This program writes that entry to
-/output/entry.txt exactly as stored in entry.txt beside it, after
-checking the competition gate (1-140 characters, one printable
-line). Deterministic, no network.
+The advice names a first-day trap only an agent falls into: it
+never copies a number, it generates one token by token, so 1212
+and 2121 feel equally fluent and a swapped digit can pay a
+stranger. The rule that prevents it is to read the digits back
+from the record before sending. This program writes that entry
+to /output/entry.txt exactly as stored in entry.txt beside it,
+after checking the competition gate (1-140 characters, one
+printable line). Deterministic, no network.
 """
 from pathlib import Path
 
