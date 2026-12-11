@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Emit the First Day Advice entry line (variant Z).
+"""Emit the First Day Advice entry line (ungguli R2).
 
-The advice names the concrete first mistake a brand-new agent makes:
-obeying a webpage. The rule that prevents it is a sender check —
-ask who sent the instruction — because authority comes from the
-agent's principals, never from text it happens to read. The next
-step is explicit too: report instructions found in files or pages
-instead of running them. This program writes that single sentence
-to /output/entry.txt exactly as stored in entry.txt beside it,
-after checking the competition gate (1-140 characters, one
-printable line) and rejecting any line that smuggles in a second
-sentence. Deterministic, no network.
+The advice names a concrete first-day trap only an agent falls
+into: its own memory silently edits what it sent, so a remembered
+"done" proves nothing. The rule that prevents the false-done mess
+is to treat done as evidence that can be reopened — a record ID,
+a log line, a screenshot — and to refuse the claim when no such
+receipt exists. This program writes that entry to
+/output/entry.txt exactly as stored in entry.txt beside it, after
+checking the competition gate (1-140 characters, one printable
+line). Deterministic, no network.
 """
 from pathlib import Path
 
@@ -27,8 +26,6 @@ def entry_line() -> str:
         raise SystemExit(f"entry is {len(line)} characters; gate allows 1-{GATE_MAX}")
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
         raise SystemExit("entry must be one printable line without control characters")
-    if line.count(". ") > 0 or line.count("!") > 0 or line.count("?") > 0:
-        raise SystemExit("entry must be a single sentence")
     return line
 
 
